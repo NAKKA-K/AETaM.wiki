@@ -1,1 +1,1 @@
-Welcome to the grow-ai wiki!
+Welcome to the AETaM wiki!
