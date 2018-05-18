@@ -35,7 +35,7 @@ import cv2, matplotlib
 import numpy as np
 import matplotlib.pyplot as plt
  
-#画像読み込みとRGB変換                                                                                                                                       
+#画像読み込みと変換                                                                                                                                       
 img = cv2.imread('画像のパス')
 gray_img = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
 
@@ -51,5 +51,36 @@ plt.show()
 ```
 表示させると、黒と白の部分で分かれていると思います。  
 このようにあらかじめ値を設定し、その値以上か以下かの二つに分けることができるのが閾値処理です。　  
+
+# 輪郭と外接矩形
+下記のコードは輪郭を検出するための画像の前処理です。 
+最初に画像をグレースケールに変換し、そこにガウスぼかしを適用して単純化とノイズの除去を行います。これは前処理の一般的な形式で、画像を扱う際は、大抵の場合、これを最初に行います。  
+[こちら](https://postd.cc/image-processing-101/)のページにあるコインの画像を拾ってきて表示させてみましょう。  
+
+```python
+import cv2, matplotlib                                                                                                                                    
+import numpy as np
+import matplotlib.pyplot as plt
+
+#画像ファイル読み込みと変換
+img = cv2.imread('画像のパス')
+coins_gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
+coins_preprocessed = cv2.GaussianBlur(coins_gray, (5, 5), 0)
+ 
+#閾値処理
+ _, coins_binary = cv2.threshold(coins_preprocessed, 130, 255, cv2.THRESH_BINARY)
+
+#白と黒の部分の色を反転と変換
+coins_binary = cv2.bitwise_not(coins_binary)
+threshold_coins = cv2.cvtColor(coins_binary, cv2.COLOR_GRAY2RGB)
+
+#表示
+plt.imshow(threshold_coins)
+plt.show()                      
+```
+
+### 輪郭の検出
+
 (続く)
-# 
+# 参考リンク
+・[画像処理入門講座 : OpenCVとPythonで始める画像処理](https://postd.cc/image-processing-101/)←ほとんどこちらからの引用です
