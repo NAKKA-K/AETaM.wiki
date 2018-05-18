@@ -104,7 +104,7 @@ coins_image, coins_contours, coins_hierarchy = cv2.findContours(coins_binary, cv
 #元の画像を変数にコピー
 coins_and_contours = np.copy(coins)
 
-#何個あるか検出
+#何個存在するか検出
 min_coin_area = 60
 large_contours = [cnt for cnt in coins_contours if cv2.contourArea(cnt) > min_coin_area]
 
@@ -145,7 +145,7 @@ coins_image, coins_contours, coins_hierarchy = cv2.findContours(coins_binary, cv
 #変数に元の画像をコピー
 bounding_img = np.copy(coins)
   
-#何個あるか検出
+#何個存在するか検出
 min_coin_area = 60
 large_contours = [cnt for cnt in coins_contours if cv2.contourArea(cnt) > min_coin_area]
 
