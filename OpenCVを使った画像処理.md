@@ -83,4 +83,4 @@ plt.show()
 
 (続く)
 # 参考リンク
-・[画像処理入門講座 : OpenCVとPythonで始める画像処理](https://postd.cc/image-processing-101/)←ほとんどこちらからの引用です
+・[画像処理入門講座 : OpenCVとPythonで始める画像処理](https://postd.cc/image-processing-101/)←ほとんどこちらのページからの引用です
