@@ -80,6 +80,7 @@ plt.show()
 ```
 
 ### 輪郭の検出
+下記のコードで輪郭の検出が可能です。  
 
 ```python
 import cv2, matplotlib                                                                                                                                    
@@ -103,7 +104,7 @@ coins_image, coins_contours, coins_hierarchy = cv2.findContours(coins_binary, cv
 #元の画像を変数にコピー
 coins_and_contours = np.copy(coins)
 
-#輪郭を検出
+#何個あるか検出
 min_coin_area = 60
 large_contours = [cnt for cnt in coins_contours if cv2.contourArea(cnt) > min_coin_area]
 
@@ -119,8 +120,49 @@ plt.imshow(threshold_coins)
 plt.show()                                
 ```
 
+### 外接矩形の検出
+外接矩形とは、輪郭を含むことができる最も小さな長方形のことです。  
+下記のコードは外接短形が描画されるコードです。  
+```python
+import cv2, matplotlib
+import numpy as np
+import matplotlib.pyplot as plt
+ 
+#画像ファイル読み込みと変換とガウスぼかし
+coins = cv2.imread('coin.jpg')
+coins_gray = cv2.cvtColor(coins, cv2.COLOR_RGB2GRAY)
+coins_preprocessed = cv2.GaussianBlur(coins_gray, (5, 5), 0)
+
+#閾値処理
+_, coins_binary = cv2.threshold(coins_preprocessed, 130, 255, cv2.THRESH_BINARY)
+
+#色反転
+coins_binary = cv2.bitwise_not(coins_binary)
+
+#輪郭検出
+coins_image, coins_contours, coins_hierarchy = cv2.findContours(coins_binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)                                 
+
+#変数に元の画像をコピー
+bounding_img = np.copy(coins)
+  
+#何個あるか検出
+min_coin_area = 60
+large_contours = [cnt for cnt in coins_contours if cv2.contourArea(cnt) > min_coin_area]
+
+for contour in large_contours:
+     #長方形の左上の角のx座標とy座標、幅と高さの値を返す
+     x, y, w, h = cv2.boundingRect(contour)
+     cv2.rectangle(bounding_img, (x, y), (x + w, y + h), (0, 255, 0), 3)
+
+#変換と表示
+threshold_coins = cv2.cvtColor(bounding_img, cv2.COLOR_BGR2RGB)
+plt.imshow(threshold_coins)
+plt.show()                                           
+```
+
 
 
 (続く)
+
 # 参考リンク
-・[画像処理入門講座 : OpenCVとPythonで始める画像処理](https://postd.cc/image-processing-101/)←ほとんどこちらのページからの引用です
+・[画像処理入門講座 : OpenCVとPythonで始める画像処理](https://postd.cc/image-processing-101/)←ほとんどこちらのページからの引用です。知識方面でもっと詳しいことが知りたい方はぜひこちらをご覧ください。
