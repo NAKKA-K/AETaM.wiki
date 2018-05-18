@@ -62,7 +62,7 @@ import cv2, matplotlib
 import numpy as np
 import matplotlib.pyplot as plt
 
-#画像ファイル読み込みと変換
+#画像ファイル読み込みと変換とガウスぼかし
 img = cv2.imread('画像のパス')
 coins_gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
 coins_preprocessed = cv2.GaussianBlur(coins_gray, (5, 5), 0)
@@ -80,6 +80,46 @@ plt.show()
 ```
 
 ### 輪郭の検出
+
+```python
+import cv2, matplotlib                                                                                                                                    
+import numpy as np
+import matplotlib.pyplot as plt
+
+#画像ファイル読み込みと変換とガウスぼかし
+coins = cv2.imread('画像のパス')
+coins_gray = cv2.cvtColor(coins, cv2.COLOR_RGB2GRAY)
+coins_preprocessed = cv2.GaussianBlur(coins_gray, (5, 5), 0)
+
+#閾値処理
+_, coins_binary = cv2.threshold(coins_preprocessed, 130, 255, cv2.THRESH_BINARY)
+ 
+#色の反転
+coins_binary = cv2.bitwise_not(coins_binary)
+
+#輪郭を検出
+coins_image, coins_contours, coins_hierarchy = cv2.findContours(coins_binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+ 
+#元の画像を変数にコピー
+coins_and_contours = np.copy(coins)
+
+#輪郭を検出
+min_coin_area = 60
+large_contours = [cnt for cnt in coins_contours if cv2.contourArea(cnt) > min_coin_area]
+
+#輪郭を描画
+cv2.drawContours(coins_and_contours, large_contours, -1, (255,0,0))
+  
+#何個検出したかをcui上に表示
+print('number of coins: %d' % len(large_contours))
+
+#変換と表示
+threshold_coins = cv2.cvtColor(coins_and_contours, cv2.COLOR_BGR2RGB)
+plt.imshow(threshold_coins)
+plt.show()                                
+```
+
+
 
 (続く)
 # 参考リンク
