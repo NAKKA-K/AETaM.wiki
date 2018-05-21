@@ -23,7 +23,7 @@ plt.imshow(img)
 plt.show()
 ```
 ちなみに、`matplotlib.use(tkagg)`は省略することが可能です。  
-省略する場合はまずmatplotlibrcの場所を探しましょう。シェルなどで入ってもらって、,matplotlibをインポートしてから`matplotlib.matplotlib_fname()`を打つと`matplotlibrc`の存在する場所がわかるはずです。
+省略する場合はまずmatplotlibrcの場所を探しましょう。シェルなどで入ってもらって、matplotlibをインポートしてから`matplotlib.matplotlib_fname()`を打つと`matplotlibrc`の存在する場所がわかるはずです。
 matplotlibrcを見つけたら、`backend:tkagg`をどこかに記述してください。  
 次の項目からはmatplotlib.use(tkagg)を省略して記述します。  
 
