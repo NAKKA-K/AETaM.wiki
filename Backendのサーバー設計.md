@@ -9,7 +9,11 @@
 - user_id (foreign key(Users) )
 - name (varchar(16))
 - obesity (integer)
-- 各種性格
+- serious (真面目⇔不真面目)
+- hot (熱血⇔クール)
+- strong (強気⇔弱気)
+- kind (優しい⇔冷徹)
+
 
 
 # API
