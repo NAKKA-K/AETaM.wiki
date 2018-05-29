@@ -20,46 +20,108 @@
 レスポンスを明記していない項目はステータスコードでvalid、invalidを返す(300番台)
 
 ## 画像アップロード
-[POST]
-```
-/api/images
-```
+### [POST]
+URL: `/api/images`
 
 ## 言葉アップロード
-[POST]
-```
-/api/words
+### [POST]
+URL: `/api/words`
 
-{
-  “word”: “”
-}
-```
+- POSTデータ
+
+| Key | Type | Required |
+:---:|:---:|:---:
+| word | string | true |
+
+- StatusCode
+
+| Code | Status |
+:---:|:---:
+| 200 | 成功 |
+| 400 | 失敗 |
+
+- レスポンスJSON
+
+| Key | Type | Required | Default
+:---:|:---:|:---:|:---:
+| errors | strings | true | 空配列 |
+
 
 ## ステータス(GETの数字部分はuser_id)
-[GET]
-```
-/api/statuses/1
+### [GET]
+URL: `/api/statuses/1`
 
-レスポンス:
-{
-  “user_id”: 1,
-  “name”: “”,
-  “obesity”: 0,
-  ...
-}
-```
+- GETデータ
+
+| Key | Type | Required |
+:---:|:---:|:---:
+| user_id | integer | true |
+
+- StatusCode
+
+| Code | Status |
+:---:|:---:
+| 200 | 成功 |
+| 400 | 失敗 |
+
+- レスポンスJSON
+
+| Key | Type | Required | Default
+:---:|:---:|:---:|:---:
+| user_id | integer | false |  |
+| name | string | false |  |
+| obesity | integer | false |  |
+| errors | strings | true | 空配列 |
 
 ## ログイン
-[POST]
+### [POST]
+URL: `/api/login`
+
+- POSTデータ
+
+| Key | Type | Required |
+:---:|:---:|:---:
+| name | string | true |
+| password | string | true |
+
+- StatusCode
+
+| Code | Status |
+:---:|:---:
+| 200 | 成功 |
+| 400 | 認証失敗 |
+
+- レスポンスJSON
+
+| Key | Type | Required | Default
+:---:|:---:|:---:|:---:
+| user | json | false |  |
+
+|| Key | Type | Required | Default
+:---:|:---:|:---:|:---:|:---:
+|| id | integer | false |  |
+|| name | string | false |  |
+
+| Key | Type | Required | Default
+:---:|:---:|:---:|:---:
+| status | json | false |  |
+
+|| Key | Type | Required | Default
+:---:|:---:|:---:|:---:|:---:
+|| user_id | integer | false |  |
+|| name | string | false |  |
+|| obesity | integer | false |  |
+|| serious | integer | false |  |
+|| hot | integer | false |  |
+|| strong | integer | false |  |
+|| kind | integer | false |  |
+
+| Key | Type | Required | Default
+:---:|:---:|:---:|:---:
+errors | strings | true | 空配列 |
+
 ```
-/api/login
-
-{
-  “name”: “”,
-  “password”: “”
-}
-
-レスポンス:
+例:
 {
   “user”: {
     “id”: 1,
@@ -70,32 +132,57 @@
     “name”: “”,
     “obesity”: 0,
     ...
-  }
+  },
+  errors: [
+    "",
+    ...
+  ]
 }
 ```
 
 ## ユーザ作成
-[POST]
-```
-/api/signup
+### [POST]
+URL: `/api/signup`
 
-{
-  “name”: “”,
-  “password”: “”
-}
+- POSTデータ
 
-レスポンス:
-{
-  "user": {
-    “id”: 1,
-    “name”: “”
-  },
-  "status": {
-    “user_id”: 1
-    “name”: “”,
-    “obesity”: 0,
-    ...
-  }
-}
+| Key | Type | Required |
+:---:|:---:|:---:
+| name | string | true |
+| password | string | true |
 
-```
+- StatusCode
+
+| Code | Status |
+:---:|:---:
+| 200 | 成功 |
+| 400 | 作成失敗 |
+
+- レスポンスJSON
+
+| Key | Type | Required | Default
+:---:|:---:|:---:|:---:
+| user | json | false |  |
+
+|| Key | Type | Required | Default
+:---:|:---:|:---:|:---:|:---:
+|| id | integer | false |  |
+|| name | string | false |  |
+
+| Key | Type | Required | Default
+:---:|:---:|:---:|:---:
+| status | json | false |  |
+
+|| Key | Type | Required | Default
+:---:|:---:|:---:|:---:|:---:
+|| user_id | integer | false |  |
+|| name | string | false |  |
+|| obesity | integer | false |  |
+|| serious | integer | false |  |
+|| hot | integer | false |  |
+|| strong | integer | false |  |
+|| kind | integer | false |  |
+
+| Key | Type | Required | Default
+:---:|:---:|:---:|:---:
+errors | strings | true | 空配列 |
