@@ -23,6 +23,8 @@
 ### [POST]
 URL: `/api/images`
 
+未定(実装方法が不明)
+
 ## 言葉アップロード
 ### [POST]
 URL: `/api/words`
@@ -32,6 +34,7 @@ URL: `/api/words`
 | Key | Type | Required |
 :---:|:---:|:---:
 | word | string | true |
+| ACCESS_KEY | string | true |
 
 - StatusCode
 
@@ -56,6 +59,7 @@ URL: `/api/statuses/1`
 | Key | Type | Required |
 :---:|:---:|:---:
 | user_id | integer | true |
+| ACCESS_KEY | string | true |
 
 - StatusCode
 
@@ -83,6 +87,7 @@ URL: `/api/login`
 :---:|:---:|:---:
 | name | string | true |
 | password | string | true |
+| ACCESS_KEY | string | true |
 
 - StatusCode
 
@@ -168,6 +173,7 @@ URL: `/api/signup`
 :---:|:---:|:---:|:---:|:---:
 || id | integer | false |  |
 || name | string | false |  |
+|| ACCESS_KEY | string | false |  |
 
 | Key | Type | Required | Default
 :---:|:---:|:---:|:---:
