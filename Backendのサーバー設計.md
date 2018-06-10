@@ -81,74 +81,6 @@ URL: `/api/statuses`
 | kind | integer | false | 0 |
 | errors | strings | true | 空配列 |
 
-## ログイン
-### [POST]
-URL: `/api/login`
-
-- POSTデータ
-
-| Key | Type | Required |
-:---:|:---:|:---:
-| name | string | true |
-| password | string | true |
-| ACCESS_KEY | string | true |
-
-- StatusCode
-
-| Code | Status |
-:---:|:---:
-| 200 | 成功 |
-| 400 | 認証失敗 |
-
-- レスポンスJSON
-
-| Key | Type | Required | Default
-:---:|:---:|:---:|:---:
-| user | json | false |  |
-
-|| Key | Type | Required | Default
-:---:|:---:|:---:|:---:|:---:
-|| id | integer | false |  |
-|| name | string | false |  |
-
-| Key | Type | Required | Default
-:---:|:---:|:---:|:---:
-| status | json | false |  |
-
-|| Key | Type | Required | Default
-:---:|:---:|:---:|:---:|:---:
-|| user_id | integer | false |  |
-|| name | string | false |  |
-|| obesity | integer | false |  |
-|| serious | integer | false |  |
-|| hot | integer | false |  |
-|| strong | integer | false |  |
-|| kind | integer | false |  |
-
-| Key | Type | Required | Default
-:---:|:---:|:---:|:---:
-errors | strings | true | 空配列 |
-
-```
-例:
-{
-  “user”: {
-    “id”: 1,
-    “name”: “”
-  },
-  “status”: {
-    “user_id”: 1
-    “name”: “”,
-    “obesity”: 0,
-    ...
-  },
-  errors: [
-    "",
-    ...
-  ]
-}
-```
-
 ## ユーザ作成
 ### [POST]
 URL: `/api/signup`
@@ -195,4 +127,15 @@ URL: `/api/signup`
 
 | Key | Type | Required | Default
 :---:|:---:|:---:|:---:
-errors | strings | true | 空配列 |
+| errors | strings | true | 空配列 |
+
+
+---
+## ログイン
+### HTML
+URL: `/login`
+
+| Key | Type | Required |
+:---:|:---:|:---:
+| name | string | true |
+| password | string | true |
