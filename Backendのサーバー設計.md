@@ -58,7 +58,6 @@ URL: `/api/statuses`
 
 | Key | Type | Required |
 :---:|:---:|:---:
-| user_id | integer | true |
 | ACCESS_KEY | string | true |
 
 - StatusCode
