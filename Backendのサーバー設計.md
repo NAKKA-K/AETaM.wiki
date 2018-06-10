@@ -50,9 +50,9 @@ URL: `/api/words`
 | errors | strings | true | 空配列 |
 
 
-## ステータス(GETの数字部分はuser_id)
+## ステータス
 ### [GET]
-URL: `/api/statuses/1`
+URL: `/api/statuses`
 
 - GETデータ
 
@@ -74,7 +74,11 @@ URL: `/api/statuses/1`
 :---:|:---:|:---:|:---:
 | user_id | integer | false |  |
 | name | string | false |  |
-| obesity | integer | false |  |
+| obesity | integer | false | 0 |
+| serious | integer | false | 0 |
+| hot | integer | false | 0 |
+| strong | integer | false | 0 |
+| kind | integer | false | 0 |
 | errors | strings | true | 空配列 |
 
 ## ログイン
