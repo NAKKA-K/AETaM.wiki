@@ -22,8 +22,28 @@
 ## 画像アップロード
 ### [POST]
 URL: `/api/images`
+- POSTデータ
 
-未定(実装方法が不明)
+| Key | Type | Required |
+:---:|:---:|:---:
+| image | string | true |
+| ACCESS_KEY | string | true |
+
+`JSON: {'image':'........'}`
+
+- StatusCode
+
+| Code | Status |
+:---:|:---:
+| 200 | 成功 |
+| 400 | 失敗 |
+
+- レスポンスJSON
+
+| Key | Type | Required | Default
+:---:|:---:|:---:|:---:
+| errors | strings | true | 空配列 |
+
 
 ## 言葉アップロード
 ### [POST]
